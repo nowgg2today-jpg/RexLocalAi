@@ -26,7 +26,13 @@ class MainActivity : AppCompatActivity() {
             setBackgroundColor(Color.parseColor("#070A10"))
             settings.apply { javaScriptEnabled = true; domStorageEnabled = true; databaseEnabled = true; mediaPlaybackRequiresUserGesture = false; cacheMode = WebSettings.LOAD_DEFAULT }
             webViewClient = object : WebViewClientCompat() {
-                override fun shouldInterceptRequest(v: WebView, r: WebResourceRequest): WebResourceResponse? = loader.shouldInterceptRequest(r.url)
+                override fun shouldInterceptRequest(v: WebView, r: WebResourceRequest): WebResourceResponse? {
+                    val res = loader.shouldInterceptRequest(r.url) ?: return null
+                    val path = r.url.path ?: ""
+                    if (path.endsWith(".mjs") || path.endsWith(".js")) res.mimeType = "application/javascript"
+                    else if (path.endsWith(".wasm")) res.mimeType = "application/wasm"
+                    return res
+                }
             }
             webChromeClient = object : WebChromeClient() {
                 override fun onPermissionRequest(req: PermissionRequest) {
