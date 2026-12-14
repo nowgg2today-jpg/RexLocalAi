@@ -1,9 +1,12 @@
 package com.rexizz.rexlocalai
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.graphics.Color
+import android.net.Uri
 import android.os.Bundle
 import android.webkit.*
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewClientCompat
@@ -15,6 +18,13 @@ import java.net.URL
 class MainActivity : AppCompatActivity() {
     private lateinit var webView: WebView
     private var serverProc: Process? = null
+    private var fileCb: ValueCallback<Array<Uri>>? = null
+
+    private val pickFile = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
+        val uris = WebChromeClient.FileChooserParams.parseResult(res.resultCode, res.data)
+        fileCb?.onReceiveValue(uris)
+        fileCb = null
+    }
 
     inner class RexBridge {
         @JavascriptInterface
@@ -100,6 +110,14 @@ class MainActivity : AppCompatActivity() {
             webViewClient = object : WebViewClientCompat() {
                 override fun shouldInterceptRequest(v: WebView, r: WebResourceRequest): WebResourceResponse? = loader.shouldInterceptRequest(r.url)
             }
+            webChromeClient = object : WebChromeClient() {
+                override fun onShowFileChooser(v: WebView, cb: ValueCallback<Array<Uri>>, p: FileChooserParams): Boolean {
+                    fileCb?.onReceiveValue(null)
+                    fileCb = cb
+                    pickFile.launch(p.createIntent())
+                    return true
+                }
+            }
         }
         setContentView(webView)
         webView.loadUrl("https://appassets.androidplatform.net/assets/index.html")
@@ -108,8 +126,5 @@ class MainActivity : AppCompatActivity() {
         })
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        serverProc?.destroy()
-    }
+    override fun onDestroy() { super.onDestroy(); serverProc?.destroy() }
 }

@@ -29,7 +29,7 @@
     .bar-fill{height:100%;background:linear-gradient(90deg,#22d3ee,#6366f1);width:0%}
     .msgs{flex:1;overflow-y:auto;padding:16px 12px}
     .msgs-in{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-    .empty{text-align:center;padding:32px 8px}
+    .empty{text-align:center;padding:30px 8px}
     .qgrid{display:grid;grid-template-columns:1fr;gap:10px;max-width:560px;margin:18px auto 0;text-align:left}
     @media(min-width:640px){.qgrid{grid-template-columns:1fr 1fr}}
     .qbtn{padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:#e2e8f0;font-size:13px;cursor:pointer;text-align:left}
@@ -37,19 +37,22 @@
     .bubble-u{max-width:85%;background:rgba(34,211,238,.16);border:1px solid rgba(34,211,238,.3);padding:10px 14px;border-radius:16px 16px 4px 16px;font-size:14px;white-space:pre-wrap;line-height:1.5}
     .bubble-a{max-width:92%;background:var(--card);border:1px solid var(--line);padding:10px 14px;border-radius:16px 16px 16px 4px;font-size:14px;line-height:1.6;word-break:break-word}
     .bubble-a p{margin:0 0 8px}.bubble-a p:last-child{margin:0}
+    .bubble-a img,.bubble-u img{max-width:100%;border-radius:12px;margin-top:6px;display:block}
     .bubble-a code:not(pre code){background:rgba(34,211,238,.12);color:#67e8f9;padding:2px 5px;border-radius:5px;font-size:12px}
     .code-wrap{margin:8px 0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#05070c}
     .code-head{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#0f172a;font-size:11px;color:var(--muted)}
     .code-wrap pre{margin:0;padding:10px;overflow-x:auto;font-size:12px;color:#e2e8f0}
     .comp{padding:10px 12px;border-top:1px solid var(--line);background:var(--bg)}
-    .comp-box{max-width:720px;margin:0 auto;display:flex;align-items:flex-end;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px}
-    textarea{flex:1;background:transparent;border:none;color:#fff;font-size:14px;resize:none;outline:none;padding:10px;max-height:130px;font-family:inherit}
+    .preview-bar{max-width:720px;margin:0 auto 6px;display:none;align-items:center;gap:8px;padding:6px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:12px}.preview-bar.show{display:flex}
+    .comp-box{max-width:720px;margin:0 auto;display:flex;align-items:flex-end;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px}
+    textarea{flex:1;background:transparent;border:none;color:#fff;font-size:14px;resize:none;outline:none;padding:10px 6px;max-height:130px;font-family:inherit}
+    .icon-btn{min-width:40px;min-height:44px;border-radius:10px;border:none;background:transparent;color:var(--muted);font-size:17px;cursor:pointer}
     .send{min-width:44px;min-height:44px;border-radius:12px;border:none;background:var(--cyan);color:#020617;font-weight:800;font-size:18px;cursor:pointer}
     .stop{min-width:44px;min-height:44px;border-radius:12px;border:none;background:rgba(244,63,94,.2);color:#fda4af;font-weight:800;cursor:pointer;display:none}
     .modal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}
     .mbox{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
     .mhdr{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}
-    .mbody{padding:14px;display:flex;flex-direction:column;gap:10px;max-height:65vh;overflow-y:auto}
+    .mbody{padding:14px;display:flex;flex-direction:column;gap:10px;max-height:68vh;overflow-y:auto}
     .mitem{width:100%;text-align:left;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:#fff;cursor:pointer}.mitem.active{border-color:var(--cyan);background:rgba(34,211,238,.08)}
     .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:8px 14px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}.toast.show{opacity:1}
     @keyframes pd{0%,80%,100%{opacity:.25}40%{opacity:1}}.dot{display:inline-block;width:6px;height:6px;border-radius:999px;background:#22d3ee;animation:pd 1.2s infinite}.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
@@ -67,7 +70,6 @@
       <div style="padding:0 14px 4px;display:flex;justify-content:space-between;font-size:11px;color:var(--muted)"><span>HISTORY</span><button id="clearBtn" style="background:none;border:none;color:var(--muted);cursor:pointer">Clear</button></div>
       <div id="chatList" class="chat-list"></div>
       <div class="side-foot">
-        <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)">Engine</span><span style="color:#67e8f9">Native C++ ARM64</span></div>
         <div style="display:flex;gap:8px">
           <button id="openModelBtn" class="btn" style="flex:1;text-align:left;padding:6px 12px"><div style="font-size:10px;color:var(--muted)">MODEL</div><div id="sideModel" style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Instant Engine</div></button>
           <button id="openSettingsBtn" class="btn" style="min-width:44px;padding:0">⚙</button>
@@ -80,7 +82,7 @@
           <button id="openSidebar" class="btn menu-btn" style="min-width:44px;padding:0">☰</button>
           <button id="headerModelBtn" class="pill"><span id="statusDot" class="dot-s"></span><span id="headerModel">Instant Engine</span><span>▾</span></button>
         </div>
-        <span class="badge">NATIVE OFFLINE</span>
+        <span class="badge">HYBRID AI</span>
       </header>
       <div id="dlBanner" class="dl-bar-wrap">
         <div style="display:flex;justify-content:space-between;font-size:12px"><span id="dlText" style="color:#67e8f9">Downloading...</span><span id="dlPct">0%</span></div>
@@ -89,65 +91,115 @@
       <div id="msgs" class="msgs">
         <div id="msgsInner" class="msgs-in">
           <div id="empty" class="empty">
-            <span class="badge">REX LOCAL AI • NATIVE LLAMA.CPP</span>
-            <h1 style="font-size:24px;margin:14px 0 8px">Your Private Phone AI</h1>
-            <p style="font-size:13px;color:var(--muted);max-width:400px;margin:0 auto">Tap the top pill once with Wi-Fi to download <strong style="color:#fff">SmolLM2 135M</strong> or <strong style="color:#fff">Qwen 2.5 0.5B</strong>—runs natively on your phone 100% offline.</p>
+            <span class="badge">REX LOCAL AI • OFFLINE + GEMINI</span>
+            <h1 style="font-size:24px;margin:14px 0 8px">Chat, Code &amp; Images</h1>
+            <p style="font-size:13px;color:var(--muted);max-width:420px;margin:0 auto">Use <strong style="color:#fff">Qwen 2.5 Coder 1.5B</strong> offline for casual chat &amp; coding, or switch to <strong style="color:#fff">Gemini Mode</strong> (free API key in ⚙) for full vision &amp; image generation.</p>
             <div class="qgrid">
-              <button data-p="Give me 3 viral 5-second hooks for a tech reel." class="qbtn">🔥 3 viral tech video hooks</button>
-              <button data-p="Write a clean JavaScript debounce function." class="qbtn">💻 JS debounce function</button>
-              <button data-p="Explique-moi la différence entre RAM et stockage simplement." class="qbtn">🇫🇷 RAM vs Stockage (FR)</button>
-              <button data-p="How does Rex Local AI work offline?" class="qbtn">⚡ How Offline AI works</button>
+              <button data-p="/img futuristic cyber car in neon rain" class="qbtn">🎨 Generate a cyber car image</button>
+              <button data-p="Write a clean Python & JS calculator with comments." class="qbtn">💻 Write Python + JS code</button>
+              <button data-p="Yo! Let's chat casually—what can you help me build today?" class="qbtn">💬 Casual chat test</button>
+              <button data-p="Explique-moi comment fonctionne une IA locale sur téléphone." class="qbtn">🇫🇷 Comment marche l'IA locale</button>
             </div>
           </div>
         </div>
       </div>
       <div class="comp">
+        <div id="previewBar" class="preview-bar">
+          <img id="previewImg" style="width:40px;height:40px;object-fit:cover;border-radius:8px" />
+          <span style="flex:1;color:#cbd5e1">Image attached</span>
+          <button id="clearImgBtn" style="background:none;border:none;color:#fda4af;cursor:pointer;font-weight:700">✕</button>
+        </div>
         <div class="comp-box">
-          <textarea id="input" rows="1" placeholder="Ask Rex Local AI..."></textarea>
+          <input id="fileInput" type="file" accept="image/*" style="display:none" />
+          <button id="attachBtn" class="icon-btn" title="Attach image">📎</button>
+          <button id="imgGenBtn" class="icon-btn" title="Generate image">🎨</button>
+          <textarea id="input" rows="1" placeholder="Message Rex Local AI or /img prompt..."></textarea>
           <button id="stopBtn" class="stop">■</button>
           <button id="sendBtn" class="send">↑</button>
         </div>
         <div style="max-width:720px;margin:4px auto 0;display:flex;justify-content:space-between;font-size:11px;color:#64748b;padding:0 4px">
-          <span id="hint">Instant Engine • Zero Data</span><span id="stats"></span>
+          <span id="hint">Instant Engine</span><span>by rexizz</span>
         </div>
       </div>
     </main>
   </div>
-  <div id="modelModal" class="modal"><div class="mbox"><div class="mhdr"><span>Select Native Offline Model</span><button id="closeModelModal" class="btn" style="min-width:40px;padding:0;background:transparent">✕</button></div><div id="modelList" class="mbody"></div></div></div>
-  <div id="settingsModal" class="modal"><div class="mbox"><div class="mhdr"><span>Rex Local AI Settings</span><button id="closeSettings" class="btn" style="min-width:40px;padding:0;background:transparent">✕</button></div><div class="mbody"><div><div style="font-size:12px;color:var(--muted);margin-bottom:4px">System Prompt</div><textarea id="sysPrompt" rows="3" style="width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;color:#fff"></textarea></div><div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)">Temperature</span><span id="tempVal" style="color:var(--cyan)">0.7</span></div><input id="tempRange" type="range" min="0.1" max="1.5" step="0.1" value="0.7" style="width:100%" /></div><div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)">Max Tokens</span><span id="tokVal" style="color:var(--cyan)">320</span></div><input id="tokRange" type="range" min="64" max="1024" step="64" value="320" style="width:100%" /></div><button id="saveSettings" class="btn" style="background:var(--cyan);color:#020617;width:100%">Save Settings</button></div></div></div>
+  <div id="modelModal" class="modal"><div class="mbox"><div class="mhdr"><span>Select AI Engine</span><button id="closeModelModal" class="btn" style="min-width:40px;padding:0;background:transparent">✕</button></div><div id="modelList" class="mbody"></div></div></div>
+  <div id="settingsModal" class="modal"><div class="mbox"><div class="mhdr"><span>Rex Local AI Settings</span><button id="closeSettings" class="btn" style="min-width:40px;padding:0;background:transparent">✕</button></div><div class="mbody">
+    <div><div style="font-size:12px;color:var(--cyan);margin-bottom:4px">Gemini API Key (Free at aistudio.google.com)</div><input id="geminiKey" type="password" placeholder="AIza..." style="width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;color:#fff" /></div>
+    <div><div style="font-size:12px;color:var(--muted);margin-bottom:4px">System Prompt</div><textarea id="sysPrompt" rows="2" style="width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;color:#fff"></textarea></div>
+    <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)">Temperature</span><span id="tempVal" style="color:var(--cyan)">0.7</span></div><input id="tempRange" type="range" min="0.1" max="1.5" step="0.1" value="0.7" style="width:100%" /></div>
+    <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)">Max Tokens</span><span id="tokVal" style="color:var(--cyan)">512</span></div><input id="tokRange" type="range" min="64" max="2048" step="64" value="512" style="width:100%" /></div>
+    <button id="saveSettings" class="btn" style="background:var(--cyan);color:#020617;width:100%">Save Settings</button>
+  </div></div></div>
   <div id="toast" class="toast"></div>
   <script>
     const MODELS=[
-      {id:'builtin',name:'Instant Engine',size:'0 MB',badge:'Zero Download',desc:'Instant built-in engine. Works right away.',url:''},
-      {id:'smollm2-135m',name:'SmolLM2 135M',size:'105 MB',badge:'4GB RAM Best',desc:'Ultra-fast native GGUF model. Downloads once, runs 100% offline.',url:'https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q4_K_M.gguf'},
-      {id:'smollm2-360m',name:'SmolLM2 360M',size:'220 MB',badge:'Balanced',desc:'Smarter native GGUF model. Downloads once, runs 100% offline.',url:'https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF/resolve/main/SmolLM2-360M-Instruct-Q4_K_M.gguf'},
-      {id:'qwen25-05b',name:'Qwen 2.5 0.5B',size:'390 MB',badge:'Smartest',desc:'Best English/French & coding quality. Downloads once, runs offline.',url:'https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf'}
+      {id:'gemini',name:'Gemini 2.5 Flash',size:'Online',badge:'Pro + Vision',desc:'Full Gemini intelligence, coding & reading attached images (add free key in ⚙).',url:''},
+      {id:'qwen-coder-15b',name:'Qwen 2.5 Coder 1.5B',size:'986 MB',badge:'Best Offline',desc:'Smartest offline chat & code model. Close other apps on 4GB RAM phones.',url:'https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf'},
+      {id:'qwen25-05b',name:'Qwen 2.5 0.5B',size:'390 MB',badge:'Offline Light',desc:'Fast multilingual offline chat (EN/FR) & basic coding.',url:'https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf'},
+      {id:'smollm2-135m',name:'SmolLM2 135M',size:'105 MB',badge:'Ultra Light',desc:'Tiny 105 MB offline model for quick tests.',url:'https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q4_K_M.gguf'},
+      {id:'builtin',name:'Instant Engine',size:'0 MB',badge:'Zero Download',desc:'Instant built-in fallback.',url:''}
     ];
-    const state={chats:[],activeId:null,modelId:'builtin',loadedId:'builtin',busy:false,loading:false,ctrl:null,cfg:{sys:'You are Rex Local AI, a helpful on-device assistant.',temp:0.7,maxTok:320}};
-    const $=id=>document.getElementById(id),toast=m=>{$('toast').textContent=m;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2500)};
-    const save=()=>{try{localStorage.setItem('rex_ai_v2',JSON.stringify({chats:state.chats,activeId:state.activeId,cfg:state.cfg}))}catch(_){}};
-    const load=()=>{try{const d=JSON.parse(localStorage.getItem('rex_ai_v2')||'{}');if(d.chats)state.chats=d.chats;if(d.activeId)state.activeId=d.activeId;if(d.cfg)state.cfg={...state.cfg,...d.cfg}}catch(_){}};
+    const state={chats:[],activeId:null,modelId:'builtin',loadedId:'builtin',busy:false,loading:false,ctrl:null,pendingImg:null,cfg:{key:'',sys:'You are Rex Local AI, a smart, friendly assistant.',temp:0.7,maxTok:512}};
+    const $=id=>document.getElementById(id),toast=m=>{$('toast').textContent=m;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)};
+    const save=()=>{try{localStorage.setItem('rex_ai_v3',JSON.stringify({chats:state.chats,activeId:state.activeId,cfg:state.cfg}))}catch(_){}};
+    const load=()=>{try{const d=JSON.parse(localStorage.getItem('rex_ai_v3')||'{}');if(d.chats)state.chats=d.chats;if(d.activeId)state.activeId=d.activeId;if(d.cfg)state.cfg={...state.cfg,...d.cfg}}catch(_){}};
     const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
     const md=t=>{const b=[];let p=t.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g,(_,l,c)=>{const i=b.length;b.push(`<div class="code-wrap"><div class="code-head"><span>${esc(l||'code')}</span><button class="copy-code" style="background:none;border:none;color:#22d3ee;cursor:pointer">Copy</button></div><pre><code>${esc(c.replace(/\n$/,''))}</code></pre></div>`);return `@@B${i}@@`});p=esc(p).replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');p=p.split('\n').map(l=>l.trim().startsWith('@@B')?l.trim():(l.trim()?`<p>${l}</p>`:'')).join('');b.forEach((x,i)=>p=p.replace(`@@B${i}@@`,x));return p};
     const newChat=()=>{const c={id:'c_'+Date.now(),title:'New Chat',msgs:[]};state.chats.unshift(c);state.activeId=c.id;save();return c};
     const activeChat=()=>{let c=state.chats.find(x=>x.id===state.activeId);if(!c){c=state.chats[0]||newChat();state.activeId=c.id}return c};
     const renderChats=()=>{$('chatList').innerHTML='';state.chats.forEach(c=>{const b=document.createElement('button');b.className=`chat-item ${c.id===state.activeId?'active':''}`;b.textContent=c.title;b.onclick=()=>{state.activeId=c.id;save();renderChats();renderMsgs();toggleSide(false)};$('chatList').appendChild(b)})};
-    const renderMsgs=()=>{const c=activeChat();$('msgsInner').querySelectorAll('.mrow').forEach(e=>e.remove());$('empty').style.display=c.msgs.length?'none':'block';c.msgs.forEach(m=>{const d=document.createElement('div');d.className=`mrow ${m.role==='user'?'user':'ai'}`;if(m.role==='user')d.innerHTML=`<div class="bubble-u">${esc(m.content)}</div>`;else{d.innerHTML=`<div class="bubble-a">${m.pending&&!m.content?'<span class="dot"></span> <span class="dot"></span> <span class="dot"></span>':md(m.content)}</div>`;d.querySelectorAll('.copy-code').forEach(btn=>btn.onclick=()=>{navigator.clipboard?.writeText(btn.closest('.code-wrap').querySelector('code').textContent);toast('Copied')})}$('msgsInner').appendChild(d)});$('msgs').scrollTop=$('msgs').scrollHeight};
-    const builtinReply=q=>{const l=q.toLowerCase();if(l.includes('debounce'))return"```js\nfunction debounce(fn, ms = 300) {\n  let t;\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\n}\n```";if(l.includes('hook'))return"1. **\"Zero API key. 100% offline AI on Android.\"**\n2. **\"Watch this phone answer in Airplane Mode.\"**\n3. **\"Built my own local AI app—no subscription.\"**";if(l.includes('ram'))return"**RAM** = ton bureau (en direct). **Stockage** = ton armoire (fichiers sauvegardés).";return`Instant Engine received: **"${q.slice(0,100)}"**\n\nTap the top pill to download **SmolLM2 135M (105 MB)** for real offline AI!`};
+    const renderMsgs=()=>{const c=activeChat();$('msgsInner').querySelectorAll('.mrow').forEach(e=>e.remove());$('empty').style.display=c.msgs.length?'none':'block';c.msgs.forEach(m=>{const d=document.createElement('div');d.className=`mrow ${m.role==='user'?'user':'ai'}`;if(m.role==='user'){d.innerHTML=`<div class="bubble-u">${esc(m.content)}${m.img?`<img src="${m.img}"/>`:''}</div>`}else{d.innerHTML=`<div class="bubble-a">${m.pending&&!m.content&&!m.genImg?'<span class="dot"></span> <span class="dot"></span> <span class="dot"></span>':md(m.content)}${m.genImg?`<img src="${m.genImg}"/>`:''}</div>`;d.querySelectorAll('.copy-code').forEach(btn=>btn.onclick=()=>{navigator.clipboard?.writeText(btn.closest('.code-wrap').querySelector('code').textContent);toast('Copied')})}$('msgsInner').appendChild(d)});$('msgs').scrollTop=$('msgs').scrollHeight};
     window.onDlProgress=(pct,txt)=>{$('dlPct').textContent=pct+'%';$('dlBar').style.width=pct+'%';if(txt)$('dlText').textContent=txt};
-    window.onModelReady=id=>{state.loading=false;state.loadedId=id;$('dlBanner').classList.remove('show');updateUI();toast('Native AI ready offline!')};
+    window.onModelReady=id=>{state.loading=false;state.loadedId=id;$('dlBanner').classList.remove('show');updateUI();toast('Offline model ready!')};
     window.onModelError=err=>{state.loading=false;state.modelId='builtin';state.loadedId='builtin';$('dlBanner').classList.remove('show');updateUI();toast('Error: '+err)};
-    function selectModel(x){$('modelModal').classList.remove('open');if(x.id==='builtin'){state.modelId='builtin';state.loadedId='builtin';updateUI();return}if(!window.RexNative){toast('Native engine only works in the APK');return}state.loading=true;state.modelId=x.id;updateUI();$('dlBanner').classList.add('show');$('dlText').textContent=`Downloading ${x.name}...`;$('dlPct').textContent='0%';$('dlBar').style.width='0%';window.RexNative.downloadAndStart(x.id,x.url)}
-    function updateUI(){const m=MODELS.find(x=>x.id===state.loadedId)||MODELS[0];$('sideModel').textContent=m.name;$('headerModel').textContent=m.name;$('statusDot').style.background=state.loading?'#fbbf24':(m.id!=='builtin'?'#22d3ee':'#34d399');$('hint').textContent=m.id!=='builtin'?`${m.name} • Native Offline`:'Instant Engine • Zero Data';$('modelList').innerHTML='';MODELS.forEach(x=>{const dl=x.id!=='builtin'&&window.RexNative?.isDownloaded(x.id);const b=document.createElement('button');b.className=`mitem ${state.modelId===x.id?'active':''}`;b.innerHTML=`<div style="display:flex;justify-content:space-between;margin-bottom:4px"><strong>${x.name}</strong><span style="font-size:11px;color:#67e8f9">${dl?'Downloaded':x.size} • ${x.badge}</span></div><div style="font-size:12px;color:#94a3b8">${x.desc}</div>`;b.onclick=()=>{if(!state.loading)selectModel(x)};$('modelList').appendChild(b)})}
-    async function send(override=null){if(state.busy||state.loading)return;const text=(override??$('input').value).trim();if(!text)return;const c=activeChat();if(!c.msgs.length)c.title=text.slice(0,30);c.msgs.push({role:'user',content:text});const am={role:'assistant',content:'',pending:true};c.msgs.push(am);if(override===null){$('input').value='';$('input').style.height='auto'}state.busy=true;$('sendBtn').style.display='none';$('stopBtn').style.display='block';renderChats();renderMsgs();try{if(state.loadedId!=='builtin'){state.ctrl=new AbortController();const res=await fetch('http://127.0.0.1:8085/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json'},signal:state.ctrl.signal,body:JSON.stringify({messages:[{role:'system',content:state.cfg.sys},...c.msgs.filter(m=>!m.pending&&m.content).slice(-8)],temperature:state.cfg.temp,max_tokens:state.cfg.maxTok,stream:true})});const reader=res.body.getReader(),dec=new TextDecoder();while(true){const{value,done}=await reader.read();if(done)break;for(const line of dec.decode(value).split('\n')){if(!line.startsWith('data: '))continue;const j=line.slice(6).trim();if(j==='[DONE]')break;try{const d=JSON.parse(j);const tok=d.choices?.[0]?.delta?.content||'';if(tok){am.content+=tok;const last=$('msgsInner').querySelector('.mrow:last-child .bubble-a');if(last){last.innerHTML=md(am.content);$('msgs').scrollTop=$('msgs').scrollHeight}}}catch(_){}}}}else{for(const w of builtinReply(text).split(/(\s+)/)){am.content+=w;const last=$('msgsInner').querySelector('.mrow:last-child .bubble-a');if(last){last.innerHTML=md(am.content);$('msgs').scrollTop=$('msgs').scrollHeight}await new Promise(r=>setTimeout(r,15))}}}catch(_){am.content=am.content||'Stopped.'}finally{am.pending=false;state.busy=false;$('stopBtn').style.display='none';$('sendBtn').style.display='block';save();renderMsgs()}}
+    function selectModel(x){$('modelModal').classList.remove('open');if(x.id==='builtin'||x.id==='gemini'){state.modelId=x.id;state.loadedId=x.id;updateUI();if(x.id==='gemini'&&!state.cfg.key){$('settingsModal').classList.add('open');toast('Paste your free Gemini API key')}return}if(!window.RexNative){toast('APK required for offline GGUF');return}state.loading=true;state.modelId=x.id;updateUI();$('dlBanner').classList.add('show');$('dlText').textContent=`Downloading ${x.name}...`;$('dlPct').textContent='0%';$('dlBar').style.width='0%';window.RexNative.downloadAndStart(x.id,x.url)}
+    function updateUI(){const m=MODELS.find(x=>x.id===state.loadedId)||MODELS[4];$('sideModel').textContent=m.name;$('headerModel').textContent=m.name;$('statusDot').style.background=state.loading?'#fbbf24':(m.id==='gemini'?'#818cf8':(m.id!=='builtin'?'#22d3ee':'#34d399'));$('hint').textContent=`${m.name} • ${m.size}`;$('modelList').innerHTML='';MODELS.forEach(x=>{const dl=x.url&&window.RexNative?.isDownloaded(x.id);const b=document.createElement('button');b.className=`mitem ${state.modelId===x.id?'active':''}`;b.innerHTML=`<div style="display:flex;justify-content:space-between;margin-bottom:4px"><strong>${x.name}</strong><span style="font-size:11px;color:#67e8f9">${dl?'Downloaded':x.size} • ${x.badge}</span></div><div style="font-size:12px;color:#94a3b8">${x.desc}</div>`;b.onclick=()=>{if(!state.loading)selectModel(x)};$('modelList').appendChild(b)})}
+    async function send(override=null){
+      if(state.busy||state.loading)return;
+      const text=(override??$('input').value).trim();if(!text&&!state.pendingImg)return;
+      const c=activeChat();if(!c.msgs.length)c.title=(text||'Image').slice(0,30);
+      const attached=state.pendingImg; state.pendingImg=null; $('previewBar').classList.remove('show');
+      c.msgs.push({role:'user',content:text||(attached?'What is in this image?':''),img:attached});
+      const am={role:'assistant',content:'',pending:true,genImg:null};c.msgs.push(am);
+      if(override===null){$('input').value='';$('input').style.height='auto'}
+      state.busy=true;$('sendBtn').style.display='none';$('stopBtn').style.display='block';renderChats();renderMsgs();
+      try{
+        if(text.toLowerCase().startsWith('/img ')){
+          const prompt=text.slice(5).trim();
+          am.content=`Generated image for: **${prompt}**`;
+          am.genImg=`https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?nologo=true&seed=${Date.now()}`;
+        }else if(state.loadedId==='gemini'){
+          if(!state.cfg.key)throw new Error('Add Gemini API key in Settings (⚙)');
+          const parts=[{text:text||'Describe this image'}];
+          if(attached){const[meta,b64]=attached.split(',');const mime=meta.match(/:(.*?);/)[1];parts.push({inlineData:{mimeType:mime,data:b64}})}
+          const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.cfg.key)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:state.cfg.sys}]},contents:[{role:'user',parts}]})});
+          const j=await r.json();if(j.error)throw new Error(j.error.message);
+          am.content=j.candidates?.[0]?.content?.parts?.[0]?.text||'No response.';
+        }else if(state.loadedId!=='builtin'){
+          if(attached)am.content='_Note: Offline models are text/code only. Switch to **Gemini 2.5 Flash** to analyze images._\n\n';
+          state.ctrl=new AbortController();
+          const res=await fetch('http://127.0.0.1:8085/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json'},signal:state.ctrl.signal,body:JSON.stringify({messages:[{role:'system',content:state.cfg.sys},...c.msgs.filter(m=>!m.pending&&m.content).slice(-8).map(m=>({role:m.role,content:m.content}))],temperature:state.cfg.temp,max_tokens:state.cfg.maxTok,stream:true})});
+          const reader=res.body.getReader(),dec=new TextDecoder();
+          while(true){const{value,done}=await reader.read();if(done)break;for(const line of dec.decode(value).split('\n')){if(!line.startsWith('data: '))continue;const j=line.slice(6).trim();if(j==='[DONE]')break;try{const d=JSON.parse(j);const tok=d.choices?.[0]?.delta?.content||'';if(tok){am.content+=tok;const last=$('msgsInner').querySelector('.mrow:last-child .bubble-a');if(last){last.innerHTML=md(am.content);$('msgs').scrollTop=$('msgs').scrollHeight}}}catch(_){}}}
+        }else{
+          am.content=`Tap the top pill to pick **Qwen 2.5 Coder 1.5B** (offline chat & code) or **Gemini 2.5 Flash** (full vision & pro mode), or type \`/img your prompt\` to generate an image!`;
+        }
+      }catch(e){am.content=am.content||('Error: '+(e?.message||'Stopped'))}
+      finally{am.pending=false;state.busy=false;$('stopBtn').style.display='none';$('sendBtn').style.display='block';save();renderMsgs()}
+    }
     const toggleSide=o=>{$('sidebar').classList.toggle('open',o);$('backdrop').classList.toggle('open',o)};
-    load();if(!state.chats.length)newChat();$('sysPrompt').value=state.cfg.sys;$('tempRange').value=state.cfg.temp;$('tempVal').textContent=state.cfg.temp;$('tokRange').value=state.cfg.maxTok;$('tokVal').textContent=state.cfg.maxTok;renderChats();renderMsgs();updateUI();
+    load();if(!state.chats.length)newChat();$('geminiKey').value=state.cfg.key||'';$('sysPrompt').value=state.cfg.sys;$('tempRange').value=state.cfg.temp;$('tempVal').textContent=state.cfg.temp;$('tokRange').value=state.cfg.maxTok;$('tokVal').textContent=state.cfg.maxTok;renderChats();renderMsgs();updateUI();
     $('openSidebar').onclick=()=>toggleSide(true);$('closeSidebar').onclick=()=>toggleSide(false);$('backdrop').onclick=()=>toggleSide(false);
     $('newChatBtn').onclick=()=>{newChat();renderChats();renderMsgs();toggleSide(false)};$('clearBtn').onclick=()=>{state.chats=[];newChat();renderChats();renderMsgs()};
     $('openModelBtn').onclick=$('headerModelBtn').onclick=()=>$('modelModal').classList.add('open');$('closeModelModal').onclick=()=>$('modelModal').classList.remove('open');
     $('openSettingsBtn').onclick=()=>$('settingsModal').classList.add('open');$('closeSettings').onclick=()=>$('settingsModal').classList.remove('open');
     $('tempRange').oninput=()=>$('tempVal').textContent=$('tempRange').value;$('tokRange').oninput=()=>$('tokVal').textContent=$('tokRange').value;
-    $('saveSettings').onclick=()=>{state.cfg={sys:$('sysPrompt').value,temp:+$('tempRange').value,maxTok:+$('tokRange').value};save();$('settingsModal').classList.remove('open');toast('Saved')};
+    $('saveSettings').onclick=()=>{state.cfg={key:$('geminiKey').value.trim(),sys:$('sysPrompt').value,temp:+$('tempRange').value,maxTok:+$('tokRange').value};save();$('settingsModal').classList.remove('open');toast('Saved')};
+    $('attachBtn').onclick=()=>$('fileInput').click();
+    $('fileInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{state.pendingImg=r.result;$('previewImg').src=r.result;$('previewBar').classList.add('show')};r.readAsDataURL(f)};
+    $('clearImgBtn').onclick=()=>{state.pendingImg=null;$('previewBar').classList.remove('show');$('fileInput').value=''};
+    $('imgGenBtn').onclick=()=>{if(!$('input').value.startsWith('/img '))$('input').value='/img '+$('input').value;$('input').focus()};
     $('sendBtn').onclick=()=>send();$('stopBtn').onclick=()=>{state.ctrl?.abort()};
     $('input').oninput=()=>{$('input').style.height='auto';$('input').style.height=Math.min($('input').scrollHeight,130)+'px'};
     $('input').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
