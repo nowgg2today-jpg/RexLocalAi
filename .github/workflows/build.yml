@@ -2,6 +2,8 @@ name: Build Rex Local AI APK
 on:
   push: { branches: [ main, master ] }
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -25,7 +27,12 @@ jobs:
           mkdir -p app/src/main/jniLibs/arm64-v8a
           cp /tmp/llama/build-android/bin/llama-server app/src/main/jniLibs/arm64-v8a/libllamaserver.so
       - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with: { name: RexLocalAI-debug-apk, path: app/build/outputs/apk/debug/app-debug.apk }
+        run: |
+          gradle assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk RexLocalAI.apk
+      - name: Publish Direct APK to Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0-${{ github.run_number }}
+          name: Rex Local AI v1.0.${{ github.run_number }}
+          files: RexLocalAI.apk
